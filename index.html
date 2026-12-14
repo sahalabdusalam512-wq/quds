@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al-Jawahir al-Kalamiyya (الجواهر الكلامية) — Official Digital Study Portal</title>
+    <meta
+      name="description"
+      content="Official scholarly digital study portal for Al-Jawahir al-Kalamiyya by Shaykh Tahir al-Jaza'iri — featuring a bilingual Q&A reader, flashcards, self-assessment quizzes, custom color themes, and progress tracking."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('jawahir-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+          var palette = localStorage.getItem('jawahir-color-theme');
+          var valid = ['navy', 'emerald', 'burgundy', 'slate', 'olive'];
+          if (palette && valid.indexOf(palette) !== -1) {
+            document.documentElement.setAttribute('data-theme', palette);
+          } else {
+            document.documentElement.setAttribute('data-theme', 'navy');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

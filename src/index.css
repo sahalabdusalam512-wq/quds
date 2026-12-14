@@ -1,0 +1,627 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", "Scheherazade New", Georgia, serif;
+
+  --color-navy-950: #0B1B2B;
+  --color-navy-900: #102B46;
+  --color-navy-850: #132F4C;
+  --color-navy-800: #183E5A;
+  --color-navy-700: #234E6F;
+  --color-gold-600: #9A7A3A;
+  --color-gold-500: #C5A15B;
+  --color-gold-400: #D4B475;
+  --color-ivory-100: #FAF8F3;
+  --color-ivory-200: #F3F0E8;
+  --color-ivory-300: #E6E0D3;
+}
+
+/* ── 1. ROYAL NAVY (Default) ─────────────────────────────────────────────── */
+:root,
+:root[data-theme="navy"] {
+  --brand-deep: #0A1C2E;
+  --brand-primary: #102B46;
+  --brand-secondary: #183E5A;
+  --brand-soft: rgba(16, 43, 70, 0.08);
+  --brand-border: rgba(24, 62, 90, 0.30);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F3F0E8;
+
+  --bg-canvas: #F3F0E8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #FAF8F3;
+  --bg-sidebar: #102B46;
+  --bg-sidebar-hover: #183E5A;
+  --bg-topbar: rgba(243, 240, 232, 0.92);
+
+  --border-subtle: #E2DCD0;
+  --border-strong: #CEC5B4;
+
+  --text-primary: #102B46;
+  --text-secondary: #415263;
+  --text-muted: #6C7A89;
+
+  --accent-gold: #C5A15B;
+  --accent-gold-bright: #D4B475;
+  --accent-gold-hover: #DFC082;
+  --accent-gold-text: #8F6F30;
+  --accent-gold-soft: rgba(197, 161, 91, 0.14);
+  --accent-on: #0B1B2B;
+
+  --accent-sage: #2A6B52;
+  --accent-sage-solid: #2A6B52;
+  --accent-sage-bright: #62B994;
+  --accent-sage-soft: rgba(42, 107, 82, 0.11);
+  --accent-crimson: #9B3A3A;
+  --accent-crimson-soft: rgba(155, 58, 58, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(16, 43, 70, 0.04), 0 4px 16px rgba(16, 43, 70, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(16, 43, 70, 0.06), 0 10px 28px rgba(16, 43, 70, 0.08);
+  --overlay-scrim: rgba(7, 19, 32, 0.62);
+}
+
+.dark,
+.dark[data-theme="navy"] {
+  --brand-deep: #07121E;
+  --brand-primary: #0F2740;
+  --brand-secondary: #183E5A;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F2EFE7;
+
+  --bg-canvas: #0B1B2B;
+  --bg-surface: #122940;
+  --bg-surface-muted: #17334E;
+  --bg-sidebar: #091624;
+  --bg-sidebar-hover: #132B44;
+  --bg-topbar: rgba(11, 27, 43, 0.92);
+
+  --border-subtle: #21405C;
+  --border-strong: #2E5475;
+
+  --text-primary: #F2EFE7;
+  --text-secondary: #BCC8D4;
+  --text-muted: #8497AA;
+
+  --accent-gold: #D1AE6A;
+  --accent-gold-bright: #DFC082;
+  --accent-gold-hover: #E6CB94;
+  --accent-gold-text: #DFC082;
+  --accent-gold-soft: rgba(209, 174, 106, 0.15);
+  --accent-on: #0B1B2B;
+
+  --accent-sage: #62B994;
+  --accent-sage-solid: #2E7A5C;
+  --accent-sage-bright: #62B994;
+  --accent-sage-soft: rgba(98, 185, 148, 0.14);
+  --accent-crimson: #E07D7D;
+  --accent-crimson-soft: rgba(224, 125, 125, 0.14);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 20px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.30), 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+/* ── 2. EMERALD MANUSCRIPT (الزمردي) ─────────────────────────────────────── */
+:root[data-theme="emerald"] {
+  --brand-deep: #09261E;
+  --brand-primary: #0F3A2E;
+  --brand-secondary: #175241;
+  --brand-soft: rgba(15, 58, 46, 0.08);
+  --brand-border: rgba(23, 82, 65, 0.30);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F2F1E8;
+
+  --bg-canvas: #F2F1E8;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F9F8F2;
+  --bg-sidebar: #0F3A2E;
+  --bg-sidebar-hover: #175241;
+  --bg-topbar: rgba(242, 241, 232, 0.92);
+
+  --border-subtle: #DDDCD0;
+  --border-strong: #C7C6B6;
+
+  --text-primary: #102F26;
+  --text-secondary: #3E554D;
+  --text-muted: #687D75;
+
+  --accent-gold: #C6A355;
+  --accent-gold-bright: #D6B76F;
+  --accent-gold-hover: #E0C585;
+  --accent-gold-text: #8C6E2A;
+  --accent-gold-soft: rgba(198, 163, 85, 0.15);
+  --accent-on: #09261E;
+
+  --accent-sage: #1E755B;
+  --accent-sage-solid: #1E755B;
+  --accent-sage-bright: #64C7A6;
+  --accent-sage-soft: rgba(30, 117, 91, 0.12);
+  --accent-crimson: #9E3B3B;
+  --accent-crimson-soft: rgba(158, 59, 59, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(15, 58, 46, 0.04), 0 4px 16px rgba(15, 58, 46, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(15, 58, 46, 0.06), 0 10px 28px rgba(15, 58, 46, 0.08);
+  --overlay-scrim: rgba(6, 22, 17, 0.62);
+}
+
+.dark[data-theme="emerald"] {
+  --brand-deep: #061813;
+  --brand-primary: #0D3026;
+  --brand-secondary: #175241;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F0EFE6;
+
+  --bg-canvas: #0A201A;
+  --bg-surface: #113027;
+  --bg-surface-muted: #163C31;
+  --bg-sidebar: #071914;
+  --bg-sidebar-hover: #12362C;
+  --bg-topbar: rgba(10, 32, 26, 0.92);
+
+  --border-subtle: #1F4D3F;
+  --border-strong: #2C6453;
+
+  --text-primary: #F0EFE6;
+  --text-secondary: #B9CCC5;
+  --text-muted: #82A095;
+
+  --accent-gold: #D3B267;
+  --accent-gold-bright: #E2C581;
+  --accent-gold-hover: #E9D096;
+  --accent-gold-text: #E2C581;
+  --accent-gold-soft: rgba(211, 178, 103, 0.16);
+  --accent-on: #0A201A;
+
+  --accent-sage: #64C7A6;
+  --accent-sage-solid: #267D62;
+  --accent-sage-bright: #64C7A6;
+  --accent-sage-soft: rgba(100, 199, 166, 0.15);
+  --accent-crimson: #E38181;
+  --accent-crimson-soft: rgba(227, 129, 129, 0.14);
+}
+
+/* ── 3. CORDOBA BURGUNDY (القرطبي) ───────────────────────────────────────── */
+:root[data-theme="burgundy"] {
+  --brand-deep: #300E16;
+  --brand-primary: #4A1824;
+  --brand-secondary: #652333;
+  --brand-soft: rgba(74, 24, 36, 0.08);
+  --brand-border: rgba(101, 35, 51, 0.30);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F5F0EA;
+
+  --bg-canvas: #F5F0EA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #FBF8F4;
+  --bg-sidebar: #4A1824;
+  --bg-sidebar-hover: #652333;
+  --bg-topbar: rgba(245, 240, 234, 0.92);
+
+  --border-subtle: #E5DCD2;
+  --border-strong: #D2C4B5;
+
+  --text-primary: #35141C;
+  --text-secondary: #5B454A;
+  --text-muted: #826E72;
+
+  --accent-gold: #C8A055;
+  --accent-gold-bright: #D9B670;
+  --accent-gold-hover: #E3C486;
+  --accent-gold-text: #8E6B29;
+  --accent-gold-soft: rgba(200, 160, 85, 0.15);
+  --accent-on: #260B12;
+
+  --accent-sage: #2D6E55;
+  --accent-sage-solid: #2D6E55;
+  --accent-sage-bright: #67BE99;
+  --accent-sage-soft: rgba(45, 110, 85, 0.12);
+  --accent-crimson: #A1323E;
+  --accent-crimson-soft: rgba(161, 50, 62, 0.11);
+
+  --shadow-card: 0 1px 2px rgba(74, 24, 36, 0.04), 0 4px 16px rgba(74, 24, 36, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(74, 24, 36, 0.06), 0 10px 28px rgba(74, 24, 36, 0.08);
+  --overlay-scrim: rgba(26, 8, 12, 0.64);
+}
+
+.dark[data-theme="burgundy"] {
+  --brand-deep: #1B080D;
+  --brand-primary: #3B131D;
+  --brand-secondary: #5A1F2E;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F4EEE8;
+
+  --bg-canvas: #200D12;
+  --bg-surface: #2E141B;
+  --bg-surface-muted: #3A1A23;
+  --bg-sidebar: #18090D;
+  --bg-sidebar-hover: #36141D;
+  --bg-topbar: rgba(32, 13, 18, 0.92);
+
+  --border-subtle: #4D2631;
+  --border-strong: #673443;
+
+  --text-primary: #F4EEE8;
+  --text-secondary: #CEBFC3;
+  --text-muted: #9E888E;
+
+  --accent-gold: #D6B069;
+  --accent-gold-bright: #E4C384;
+  --accent-gold-hover: #ECD099;
+  --accent-gold-text: #E4C384;
+  --accent-gold-soft: rgba(214, 176, 105, 0.16);
+  --accent-on: #200D12;
+
+  --accent-sage: #6BC29D;
+  --accent-sage-solid: #2E7B5D;
+  --accent-sage-bright: #6BC29D;
+  --accent-sage-soft: rgba(107, 194, 157, 0.15);
+  --accent-crimson: #E88792;
+  --accent-crimson-soft: rgba(232, 135, 146, 0.15);
+}
+
+/* ── 4. DAMASCUS SLATE (الدمشقي) ─────────────────────────────────────────── */
+:root[data-theme="slate"] {
+  --brand-deep: #121E24;
+  --brand-primary: #1D2F38;
+  --brand-secondary: #2B4552;
+  --brand-soft: rgba(29, 47, 56, 0.08);
+  --brand-border: rgba(43, 69, 82, 0.30);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F3F1EC;
+
+  --bg-canvas: #F3F1EC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #F9F8F5;
+  --bg-sidebar: #1D2F38;
+  --bg-sidebar-hover: #2B4552;
+  --bg-topbar: rgba(243, 241, 236, 0.92);
+
+  --border-subtle: #DFDDD5;
+  --border-strong: #C9C5BA;
+
+  --text-primary: #1A2A32;
+  --text-secondary: #485860;
+  --text-muted: #6F7E85;
+
+  --accent-gold: #C08A54;
+  --accent-gold-bright: #D4A16E;
+  --accent-gold-hover: #DEB184;
+  --accent-gold-text: #8F5E2F;
+  --accent-gold-soft: rgba(192, 138, 84, 0.15);
+  --accent-on: #121E24;
+
+  --accent-sage: #2A6E56;
+  --accent-sage-solid: #2A6E56;
+  --accent-sage-bright: #64BE9B;
+  --accent-sage-soft: rgba(42, 110, 86, 0.11);
+  --accent-crimson: #9C3C3C;
+  --accent-crimson-soft: rgba(156, 60, 60, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(29, 47, 56, 0.04), 0 4px 16px rgba(29, 47, 56, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(29, 47, 56, 0.06), 0 10px 28px rgba(29, 47, 56, 0.08);
+  --overlay-scrim: rgba(12, 20, 24, 0.62);
+}
+
+.dark[data-theme="slate"] {
+  --brand-deep: #0B1317;
+  --brand-primary: #18272F;
+  --brand-secondary: #28404C;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F1EFEA;
+
+  --bg-canvas: #101A20;
+  --bg-surface: #18262E;
+  --bg-surface-muted: #20323C;
+  --bg-sidebar: #0C151A;
+  --bg-sidebar-hover: #1D2F38;
+  --bg-topbar: rgba(16, 26, 32, 0.92);
+
+  --border-subtle: #2B424E;
+  --border-strong: #3B5867;
+
+  --text-primary: #F1EFEA;
+  --text-secondary: #BEC9CE;
+  --text-muted: #86969E;
+
+  --accent-gold: #D39D69;
+  --accent-gold-bright: #E1B386;
+  --accent-gold-hover: #E9C19A;
+  --accent-gold-text: #E1B386;
+  --accent-gold-soft: rgba(211, 157, 105, 0.16);
+  --accent-on: #101A20;
+
+  --accent-sage: #64BE9B;
+  --accent-sage-solid: #2C7A5E;
+  --accent-sage-bright: #64BE9B;
+  --accent-sage-soft: rgba(100, 190, 155, 0.14);
+  --accent-crimson: #E28080;
+  --accent-crimson-soft: rgba(226, 128, 128, 0.14);
+}
+
+/* ── 5. ANDALUSIAN OLIVE (الأندلسي) ──────────────────────────────────────── */
+:root[data-theme="olive"] {
+  --brand-deep: #1B2216;
+  --brand-primary: #2B3524;
+  --brand-secondary: #3D4B33;
+  --brand-soft: rgba(43, 53, 36, 0.08);
+  --brand-border: rgba(61, 75, 51, 0.30);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F4EFE4;
+
+  --bg-canvas: #F4EFE4;
+  --bg-surface: #FFFFFF;
+  --bg-surface-muted: #FAF7EF;
+  --bg-sidebar: #2B3524;
+  --bg-sidebar-hover: #3D4B33;
+  --bg-topbar: rgba(244, 239, 228, 0.92);
+
+  --border-subtle: #E2DACB;
+  --border-strong: #CEC3AE;
+
+  --text-primary: #232C1D;
+  --text-secondary: #4E5646;
+  --text-muted: #757C6C;
+
+  --accent-gold: #C1984E;
+  --accent-gold-bright: #D4AE6A;
+  --accent-gold-hover: #DFBE81;
+  --accent-gold-text: #8C6825;
+  --accent-gold-soft: rgba(193, 152, 78, 0.15);
+  --accent-on: #1B2216;
+
+  --accent-sage: #2F6F4E;
+  --accent-sage-solid: #2F6F4E;
+  --accent-sage-bright: #6EC094;
+  --accent-sage-soft: rgba(47, 111, 78, 0.12);
+  --accent-crimson: #9C3E38;
+  --accent-crimson-soft: rgba(156, 62, 56, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(43, 53, 36, 0.04), 0 4px 16px rgba(43, 53, 36, 0.04);
+  --shadow-card-hover: 0 2px 6px rgba(43, 53, 36, 0.06), 0 10px 28px rgba(43, 53, 36, 0.08);
+  --overlay-scrim: rgba(18, 22, 14, 0.62);
+}
+
+.dark[data-theme="olive"] {
+  --brand-deep: #10140D;
+  --brand-primary: #232C1D;
+  --brand-secondary: #37442E;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-border: rgba(255, 255, 255, 0.20);
+  --brand-on: #FFFFFF;
+  --brand-on-muted: #F2EEE4;
+
+  --bg-canvas: #151B12;
+  --bg-surface: #1F281A;
+  --bg-surface-muted: #293422;
+  --bg-sidebar: #10150D;
+  --bg-sidebar-hover: #242E1E;
+  --bg-topbar: rgba(21, 27, 18, 0.92);
+
+  --border-subtle: #36442D;
+  --border-strong: #4A5C3E;
+
+  --text-primary: #F2EEE4;
+  --text-secondary: #C5C9BC;
+  --text-muted: #909785;
+
+  --accent-gold: #D3AA62;
+  --accent-gold-bright: #E1BE7E;
+  --accent-gold-hover: #E9CB93;
+  --accent-gold-text: #E1BE7E;
+  --accent-gold-soft: rgba(211, 170, 98, 0.16);
+  --accent-on: #151B12;
+
+  --accent-sage: #6EC094;
+  --accent-sage-solid: #317A54;
+  --accent-sage-bright: #6EC094;
+  --accent-sage-soft: rgba(110, 192, 148, 0.15);
+  --accent-crimson: #E2827B;
+  --accent-crimson-soft: rgba(226, 130, 123, 0.14);
+}
+
+/* ── BASE ────────────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 240ms ease, color 240ms ease;
+  min-height: 100vh;
+}
+
+/* Classical Arabic typography */
+.font-arabic {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+}
+
+.arabic-prose {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  text-align: right;
+  line-height: 2.25;
+  word-spacing: 0.04em;
+}
+
+.arabic-heading {
+  font-family: var(--font-arabic);
+  direction: rtl;
+  line-height: 1.85;
+}
+
+/* Scholarly surface helpers */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: background-color 240ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.surface-card-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.surface-muted {
+  background-color: var(--bg-surface-muted);
+  border: 1px solid var(--border-subtle);
+}
+
+/* Semantic primary action button (adapts cleanly to every theme + dark mode) */
+.btn-primary {
+  background-color: var(--brand-primary);
+  color: var(--brand-on);
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, opacity 180ms ease;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-secondary);
+}
+
+.dark .btn-primary {
+  background-color: var(--accent-gold);
+  color: var(--accent-on);
+}
+
+.dark .btn-primary:hover {
+  background-color: var(--accent-gold-hover);
+}
+
+/* Official Hero surface with subtle architectural depth & classical lattice */
+.hero-surface {
+  background-color: var(--brand-primary);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 85% 15%, var(--brand-secondary) 0%, transparent 65%),
+    linear-gradient(165deg, var(--brand-primary) 0%, var(--brand-deep) 100%);
+  color: var(--brand-on-muted);
+  transition: background-color 260ms ease;
+}
+
+.hero-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='0.9'%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Crect x='18' y='18' width='36' height='36' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px;
+}
+
+/* 3D Flashcard flip */
+.flip-scene {
+  perspective: 1400px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 130, 140, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Smooth accordion expand */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-content.is-open {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Search highlight */
+mark.search-hit {
+  background-color: var(--accent-gold-soft);
+  box-shadow: inset 0 -2px 0 var(--accent-gold);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Hide native WebKit search clear icon in favor of custom button */
+input[type="search"]::-webkit-search-cancel-button,
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Subtle fade-in */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view {
+  animation: fadeSlideUp 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card-inner,
+  .accordion-content,
+  .animate-view,
+  body,
+  .surface-card,
+  .hero-surface {
+    transition: none !important;
+    animation: none !important;
+  }
+}
